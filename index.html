@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mila's Universe 🌌 | Personal Space</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#070312',
+              violet: '#0d0724',
+              card: '#130a2e',
+              deepViolet: '#581c87',
+              accentViolet: '#8b5cf6',
+              accentPink: '#f472b6',
+              accentMint: '#34d399',
+              muted: '#94a3b8'
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          animation: {
+            'spin-slow': 'spin 15s linear infinite',
+            'bounce-slow': 'bounce 3s infinite',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Styling & Micro-Animations -->
+  <style>
+    body {
+      background-color: #070312;
+      overflow-x: hidden;
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070312;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e113f;
+      border-radius: 9999px;
+      border: 2px solid #070312;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f472b6;
+    }
+    
+    /* Glassmorphism Elements */
+    .glass-nav {
+      background: rgba(13, 7, 36, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .glass-card {
+      background: rgba(19, 10, 46, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .glass-card:hover {
+      background: rgba(19, 10, 46, 0.7);
+      border-color: rgba(244, 114, 182, 0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px -10px rgba(139, 92, 246, 0.3);
+    }
+
+    /* Ambient Glow Blobs in Background */
+    .glow-blob {
+      filter: blur(140px);
+      opacity: 0.25;
+      pointer-events: none;
+      position: absolute;
+    }
+    
+    /* Floating Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1.5deg); }
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 15px rgba(244, 114, 182, 0.2); }
+      50% { box-shadow: 0 0 30px rgba(244, 114, 182, 0.5), 0 0 15px rgba(52, 211, 153, 0.3); }
+    }
+    .hero-glow {
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+    
+    /* Music Audio Visualizer Micro-Animation */
+    .visualizer-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 9999px;
+      transform-origin: bottom;
+      transition: height 0.15s ease;
+    }
+    
+    /* Active visualizer heights animation triggers when playing */
+    .playing .bar-1 { animation: bounceBar 0.6s ease-in-out infinite alternate; }
+    .playing .bar-2 { animation: bounceBar 0.8s ease-in-out infinite alternate 0.15s; }
+    .playing .bar-3 { animation: bounceBar 0.5s ease-in-out infinite alternate 0.3s; }
+    .playing .bar-4 { animation: bounceBar 0.7s ease-in-out infinite alternate 0.05s; }
+    .playing .bar-5 { animation: bounceBar 0.9s ease-in-out infinite alternate 0.2s; }
+    
+    @keyframes bounceBar {
+      0% { transform: scaleY(1); }
+      100% { transform: scaleY(5.5); }
+    }
+
+    /* Social Icons Interactive Hover States */
+    .social-btn {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .social-btn.ig:hover {
+      background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+      box-shadow: 0 0 20px rgba(238, 42, 123, 0.6);
+      color: white;
+      transform: translateY(-3px) scale(1.05);
+    }
+    .social-btn.sp:hover {
+      background: #1DB954;
+      box-shadow: 0 0 20px rgba(29, 185, 84, 0.6);
+      color: #070312;
+      transform: translateY(-3px) scale(1.05);
+    }
+    .social-btn.tt:hover {
+      background: linear-gradient(135deg, #010101 0%, #00f2fe 30%, #4facfe 70%, #fe0979 100%);
+      box-shadow: 0 0 20px rgba(254, 9, 121, 0.6);
+      color: white;
+      transform: translateY(-3px) scale(1.05);
+    }
+  </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-brand-accentPink selection:text-brand-bg relative">
+
+  <!-- Ambient Blobs -->
+  <div class="glow-blob bg-brand-accentViolet w-[400px] h-[400px] top-[10%] left-[-10%] rounded-full"></div>
+  <div class="glow-blob bg-brand-accentPink w-[350px] h-[350px] top-[40%] right-[-5%] rounded-full"></div>
+  <div class="glow-blob bg-brand-accentMint w-[300px] h-[300px] top-[75%] left-[15%] rounded-full"></div>
+
+  <!-- Header Navigation -->
+  <nav class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="font-jakarta font-extrabold text-2xl tracking-tight text-white flex items-center gap-1 group">
+        mila<span class="text-brand-accentPink group-hover:text-brand-accentMint transition-colors duration-300">.</span>
+      </a>
+      
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-300">
+        <a href="#home" class="hover:text-brand-accentPink transition-colors duration-200">Home</a>
+        <a href="#music" class="hover:text-brand-accentPink transition-colors duration-200">Music Rotation</a>
+        <a href="#idols" class="hover:text-brand-accentPink transition-colors duration-200">My Idols</a>
+        <a href="#wishlist" class="hover:text-brand-accentPink transition-colors duration-200">Wishlist</a>
+      </div>
+      
+      <!-- Connect Button -->
+      <div>
+        <a href="#wishlist" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-brand-accentMint/40 hover:border-brand-accentMint bg-brand-accentMint/5 text-brand-accentMint text-sm font-semibold tracking-wide transition-all duration-300 hover:shadow-[0_0_15px_rgba(52,211,153,0.3)] hover:scale-102">
+          <span>Explore Wishlist</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-6 pt-28 pb-20 relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="min-h-[80vh] flex flex-col justify-center py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 flex flex-col space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-accentViolet/15 border border-brand-accentViolet/30 text-brand-accentPink text-xs font-semibold uppercase tracking-widest w-fit mx-auto lg:mx-0">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accentPink opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-accentPink"></span>
+            </span>
+            Welcome to my space
+          </div>
+          
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Hi, I'm <span class="bg-gradient-to-r from-brand-accentPink via-brand-accentViolet to-brand-accentMint bg-clip-text text-transparent">Mahdalia Nur Kamila</span>
+          </h1>
+          
+          <p class="text-brand-accentMint font-semibold text-lg md:text-xl font-jakarta">
+            Panggil saja Mila <span class="text-slate-400 font-normal">| 17 Tahun ✨</span>
+          </p>
+          
+          <p class="text-slate-300 text-base md:text-lg max-w-xl leading-relaxed mx-auto lg:mx-0 font-light">
+            "Seorang remaja 17 tahun yang sedang bersemangat menjalani hari-hari ditemani musik bagus, idol favorit, dan mimpi-mimpi besar."
+          </p>
+
+          <!-- Social Media Interaktif -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="https://instagram.com/milafluous" target="_blank" rel="noopener noreferrer" 
+               class="social-btn ig flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-slate-300 font-medium text-sm transition-all duration-300">
+              <i class="fa-brands fa-instagram text-lg"></i>
+              <span>@milafluous</span>
+            </a>
+            <a href="https://open.spotify.com/user/milafluous" target="_blank" rel="noopener noreferrer" 
+               class="social-btn sp flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-slate-300 font-medium text-sm transition-all duration-300">
+              <i class="fa-brands fa-spotify text-lg"></i>
+              <span>@milafluous</span>
+            </a>
+            <a href="https://tiktok.com/@4sseraphic" target="_blank" rel="noopener noreferrer" 
+               class="social-btn tt flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-slate-300 font-medium text-sm transition-all duration-300">
+              <i class="fa-brands fa-tiktok text-lg"></i>
+              <span>@4sseraphic</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual (Hero Image) -->
+        <div class="lg:col-span-5 flex justify-center items-center">
+          <div class="relative w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
+            <!-- Glow background rings -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-brand-accentPink via-brand-accentViolet to-brand-accentMint rounded-3xl opacity-20 blur-xl animate-spin-slow"></div>
+            
+            <!-- Floating frame -->
+            <div class="w-full h-full rounded-[2.5rem] p-1.5 bg-gradient-to-br from-brand-accentPink/30 via-brand-accentViolet/20 to-brand-accentMint/30 hero-glow animate-float">
+              <div class="w-full h-full rounded-[2.3rem] overflow-hidden bg-brand-violet relative group">
+                <img src="assets/hero_mila.png" alt="Mila's Aesthetic Portrait" 
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                <!-- Overlay details -->
+                <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-center justify-between">
+                  <div class="text-left">
+                    <p class="text-xs text-brand-accentPink font-semibold uppercase tracking-wider">Listening to</p>
+                    <p class="text-sm font-bold text-white tracking-tight">ILLIT - Magnetic</p>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-brand-accentPink/20 border border-brand-accentPink/40 flex items-center justify-center text-brand-accentPink">
+                    <i class="fa-solid fa-music animate-pulse-slow"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Extra floating cards/stickers -->
+            <div class="absolute -top-4 -right-4 bg-white/5 backdrop-blur-md border border-white/10 py-2 px-4 rounded-2xl shadow-lg flex items-center gap-2 animate-bounce-slow">
+              <span class="text-lg">🎧</span>
+              <span class="text-xs font-semibold tracking-wider text-slate-200 uppercase">Music Lover</span>
+            </div>
+            <div class="absolute -bottom-4 -left-4 bg-white/5 backdrop-blur-md border border-white/10 py-2.5 px-4 rounded-2xl shadow-lg flex items-center gap-2" style="animation: float 5s ease-in-out infinite 1s">
+              <span class="text-lg">🍥</span>
+              <span class="text-xs font-semibold tracking-wider text-slate-200 uppercase">Aesthetic Core</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <hr class="border-white/5 my-12">
+
+    <!-- 2. MUSIK FAVORIT SECTION -->
+    <section id="music" class="py-12 scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">My Heavy Rotation 🎧</h2>
+        <p class="text-slate-400 mt-3 font-light leading-relaxed">
+          Koleksi lagu yang paling sering diputar untuk menemani aktivitas, belajar, ataupun bersantai. Klik tombol play untuk mendengarkan melodinya!
+        </p>
+      </div>
+
+      <!-- Music Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card Lagu 1 -->
+        <div class="glass-card rounded-[2rem] overflow-hidden p-5 flex flex-col group relative" id="song-card-song1">
+          <!-- Album Art with visualizer overlay -->
+          <div class="w-full aspect-square rounded-[1.5rem] overflow-hidden relative mb-5 shadow-inner">
+            <img src="assets/album_magnetic.png" alt="Magnetic Album Art" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span class="text-white/80 text-sm font-semibold tracking-wider uppercase">ILLIT</span>
+            </div>
+            
+            <!-- Animated Visualizer in Cover (Hidden initially) -->
+            <div class="visualizer-container absolute bottom-4 right-4 flex items-end gap-1.5 px-3 py-2 rounded-xl bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+              <div class="visualizer-bar bar-1 bg-brand-accentPink h-4 w-1"></div>
+              <div class="visualizer-bar bar-2 bg-brand-accentMint h-3 w-1"></div>
+              <div class="visualizer-bar bar-3 bg-brand-accentPink h-5 w-1"></div>
+              <div class="visualizer-bar bar-4 bg-brand-accentMint h-2 w-1"></div>
+              <div class="visualizer-bar bar-5 bg-brand-accentPink h-4 w-1"></div>
+            </div>
+          </div>
+          
+          <!-- Song Info -->
+          <div class="flex items-start justify-between">
+            <div class="flex-1 min-w-0 pr-3">
+              <h3 class="font-bold text-lg text-white truncate leading-snug">Magnetic</h3>
+              <p class="text-slate-400 text-sm mt-0.5 truncate">ILLIT</p>
+            </div>
+            
+            <!-- Interactive Play/Pause Button -->
+            <button onclick="toggleSong('song1')" aria-label="Play song"
+                    class="play-btn w-12 h-12 rounded-full bg-brand-accentPink/10 border border-brand-accentPink/30 text-brand-accentPink flex items-center justify-center hover:bg-brand-accentPink hover:text-brand-bg transition-all duration-300 shrink-0 shadow-lg">
+              <i class="fa-solid fa-play text-sm play-icon"></i>
+            </button>
+          </div>
+          
+          <!-- Subtext Tag -->
+          <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accentPink">K-Pop / Pop</span>
+            <span class="text-xs text-slate-500 font-medium">Bubbly Beats</span>
+          </div>
+        </div>
+
+        <!-- Card Lagu 2 (With Tag) -->
+        <div class="glass-card rounded-[2rem] overflow-hidden p-5 flex flex-col group relative border border-brand-accentPink/20" id="song-card-song2">
+          
+          <!-- Pulsing Red Mood Tag -->
+          <div class="absolute top-8 left-8 z-20 px-3 py-1 rounded-full bg-rose-500/95 border border-rose-400/40 text-[10px] font-bold text-white uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-rose-950/50 animate-pulse">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
+            </span>
+            Current Mood: Sedang Bersemangat! 🔥
+          </div>
+
+          <!-- Album Art with visualizer overlay -->
+          <div class="w-full aspect-square rounded-[1.5rem] overflow-hidden relative mb-5 shadow-inner">
+            <img src="assets/album_redred.png" alt="Redred Album Art" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span class="text-white/80 text-sm font-semibold tracking-wider uppercase">Cortis</span>
+            </div>
+            
+            <!-- Animated Visualizer in Cover -->
+            <div class="visualizer-container absolute bottom-4 right-4 flex items-end gap-1.5 px-3 py-2 rounded-xl bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+              <div class="visualizer-bar bar-1 bg-rose-400 h-4 w-1"></div>
+              <div class="visualizer-bar bar-2 bg-brand-accentPink h-3 w-1"></div>
+              <div class="visualizer-bar bar-3 bg-rose-400 h-5 w-1"></div>
+              <div class="visualizer-bar bar-4 bg-brand-accentPink h-2 w-1"></div>
+              <div class="visualizer-bar bar-5 bg-rose-400 h-4 w-1"></div>
+            </div>
+          </div>
+          
+          <!-- Song Info -->
+          <div class="flex items-start justify-between">
+            <div class="flex-1 min-w-0 pr-3">
+              <h3 class="font-bold text-lg text-white truncate leading-snug">Redred</h3>
+              <p class="text-slate-400 text-sm mt-0.5 truncate">Cortis</p>
+            </div>
+            
+            <!-- Interactive Play/Pause Button -->
+            <button onclick="toggleSong('song2')" aria-label="Play song"
+                    class="play-btn w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center hover:bg-rose-500 hover:text-brand-bg transition-all duration-300 shrink-0 shadow-lg">
+              <i class="fa-solid fa-play text-sm play-icon"></i>
+            </button>
+          </div>
+          
+          <!-- Subtext Tag -->
+          <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Indie Band / Rock</span>
+            <span class="text-xs text-slate-500 font-medium">Energetic Guitar</span>
+          </div>
+        </div>
+
+        <!-- Card Lagu 3 -->
+        <div class="glass-card rounded-[2rem] overflow-hidden p-5 flex flex-col group relative" id="song-card-song3">
+          <!-- Album Art with visualizer overlay -->
+          <div class="w-full aspect-square rounded-[1.5rem] overflow-hidden relative mb-5 shadow-inner">
+            <img src="assets/album_neverletgo.png" alt="Never Let Go Album Art" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span class="text-white/80 text-sm font-semibold tracking-wider uppercase">Lngshot</span>
+            </div>
+            
+            <!-- Animated Visualizer in Cover -->
+            <div class="visualizer-container absolute bottom-4 right-4 flex items-end gap-1.5 px-3 py-2 rounded-xl bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+              <div class="visualizer-bar bar-1 bg-brand-accentMint h-4 w-1"></div>
+              <div class="visualizer-bar bar-2 bg-brand-accentViolet h-3 w-1"></div>
+              <div class="visualizer-bar bar-3 bg-brand-accentMint h-5 w-1"></div>
+              <div class="visualizer-bar bar-4 bg-brand-accentViolet h-2 w-1"></div>
+              <div class="visualizer-bar bar-5 bg-brand-accentMint h-4 w-1"></div>
+            </div>
+          </div>
+          
+          <!-- Song Info -->
+          <div class="flex items-start justify-between">
+            <div class="flex-1 min-w-0 pr-3">
+              <h3 class="font-bold text-lg text-white truncate leading-snug">Never Let Go</h3>
+              <p class="text-slate-400 text-sm mt-0.5 truncate">Lngshot</p>
+            </div>
+            
+            <!-- Interactive Play/Pause Button -->
+            <button onclick="toggleSong('song3')" aria-label="Play song"
+                    class="play-btn w-12 h-12 rounded-full bg-brand-accentMint/10 border border-brand-accentMint/30 text-brand-accentMint flex items-center justify-center hover:bg-brand-accentMint hover:text-brand-bg transition-all duration-300 shrink-0 shadow-lg">
+              <i class="fa-solid fa-play text-sm play-icon"></i>
+            </button>
+          </div>
+          
+          <!-- Subtext Tag -->
+          <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-accentMint">Lofi Pop / Indie</span>
+            <span class="text-xs text-slate-500 font-medium">Chill Vibe</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <hr class="border-white/5 my-12">
+
+    <!-- 3. IDOL FAVORIT SECTION -->
+    <section id="idols" class="py-12 scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Inspiration & Idols ✨</h2>
+        <p class="text-slate-400 mt-3 font-light leading-relaxed">
+          Para role-model bertalenta luar biasa yang karya dan pesonanya selalu memberi energi positif.
+        </p>
+      </div>
+
+      <!-- Idols Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-16">
+        
+        <!-- Idol 1: Haechan -->
+        <div class="glass-card rounded-[2.5rem] overflow-hidden p-6 flex flex-col items-center text-center relative group">
+          <!-- Floating background ring -->
+          <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-brand-accentPink/10 to-transparent"></div>
+          
+          <!-- Avatar inside stylish frame -->
+          <div class="w-36 h-36 rounded-full p-1 bg-gradient-to-tr from-brand-accentPink to-brand-accentViolet relative z-10 mb-6 shadow-xl group-hover:scale-105 transition-transform duration-500">
+            <div class="w-full h-full rounded-full overflow-hidden bg-brand-violet">
+              <img src="assets/idol_haechan.png" alt="Haechan (NCT)" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-2 -right-2 bg-brand-accentPink text-brand-bg w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shadow-md">
+              01
+            </div>
+          </div>
+          
+          <h3 class="font-extrabold text-xl text-white relative z-10 font-jakarta">Haechan</h3>
+          <p class="text-brand-accentPink font-medium text-sm mt-1 uppercase tracking-widest relative z-10">NCT</p>
+          
+          <div class="mt-4 pt-4 border-t border-white/5 w-full text-slate-300 text-sm font-light leading-relaxed">
+            Penyanyi utama bersuara emas yang ikonik dengan pesona panggung tak tertandingi dan dedikasi luar biasa.
+          </div>
+        </div>
+
+        <!-- Idol 2: Martin -->
+        <div class="glass-card rounded-[2.5rem] overflow-hidden p-6 flex flex-col items-center text-center relative group">
+          <!-- Floating background ring -->
+          <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-rose-500/10 to-transparent"></div>
+          
+          <!-- Avatar inside stylish frame -->
+          <div class="w-36 h-36 rounded-full p-1 bg-gradient-to-tr from-rose-500 to-brand-accentViolet relative z-10 mb-6 shadow-xl group-hover:scale-105 transition-transform duration-500">
+            <div class="w-full h-full rounded-full overflow-hidden bg-brand-violet">
+              <img src="assets/idol_martin.png" alt="Martin (Cortis)" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-2 -right-2 bg-rose-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shadow-md">
+              02
+            </div>
+          </div>
+          
+          <h3 class="font-extrabold text-xl text-white relative z-10 font-jakarta">Martin</h3>
+          <p class="text-rose-400 font-medium text-sm mt-1 uppercase tracking-widest relative z-10">Cortis</p>
+          
+          <div class="mt-4 pt-4 border-t border-white/5 w-full text-slate-300 text-sm font-light leading-relaxed">
+            Vokalis band indie berbakat dengan lirik puitis dan aura bermusik yang berkarakter kuat serta penuh passion.
+          </div>
+        </div>
+
+        <!-- Idol 3: Ryul (Artistic CSS Digital Avatar Card) -->
+        <div class="glass-card rounded-[2.5rem] overflow-hidden p-6 flex flex-col items-center text-center relative group">
+          <!-- Floating background ring -->
+          <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-brand-accentMint/10 to-transparent"></div>
+          
+          <!-- Avatar inside stylish frame (Custom Vector Synthwave avatar) -->
+          <div class="w-36 h-36 rounded-full p-1 bg-gradient-to-tr from-brand-accentMint to-brand-accentViolet relative z-10 mb-6 shadow-xl group-hover:scale-105 transition-transform duration-500">
+            <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-brand-violet to-brand-bg flex items-center justify-center relative">
+              
+              <!-- Aesthetic Digital Synth Record design -->
+              <div class="absolute inset-2 border-2 border-brand-accentMint/30 rounded-full border-dashed animate-spin-slow"></div>
+              <div class="absolute inset-4 bg-brand-card rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-microphone-lines text-3xl text-brand-accentMint animate-pulse-slow"></i>
+              </div>
+              <span class="absolute text-[9px] font-bold text-brand-accentMint tracking-widest uppercase bottom-3">RYUL</span>
+              
+            </div>
+            <div class="absolute -bottom-2 -right-2 bg-brand-accentMint text-brand-bg w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shadow-md">
+              03
+            </div>
+          </div>
+          
+          <h3 class="font-extrabold text-xl text-white relative z-10 font-jakarta">Ryul</h3>
+          <p class="text-brand-accentMint font-medium text-sm mt-1 uppercase tracking-widest relative z-10">Lngshot</p>
+          
+          <div class="mt-4 pt-4 border-t border-white/5 w-full text-slate-300 text-sm font-light leading-relaxed">
+            Musisi multitalenta pengisi soundtrack dengan harmoni instrumen modern dan aura visual panggung yang karismatik.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quote Kagum Section -->
+      <div class="glass-card rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden flex flex-col items-center text-center max-w-4xl mx-auto">
+        <!-- Floating large quotes decoration -->
+        <div class="absolute top-4 left-6 text-brand-accentPink/10 text-9xl font-serif leading-none select-none pointer-events-none">“</div>
+        <div class="absolute bottom-[-4rem] right-6 text-brand-accentMint/10 text-9xl font-serif leading-none select-none pointer-events-none">”</div>
+        
+        <p class="text-lg md:text-xl text-slate-200 italic font-light relative z-10 leading-relaxed max-w-2xl font-jakarta">
+          "Sangat mengagumi suara emas mereka, kerja keras yang menginspirasi, visual yang menawan, serta penampilan/performance luar biasa di atas panggung."
+        </p>
+        
+        <div class="mt-6 flex items-center gap-3 relative z-10">
+          <div class="w-1.5 h-1.5 rounded-full bg-brand-accentPink"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-brand-accentViolet"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-brand-accentMint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <hr class="border-white/5 my-12">
+
+    <!-- 4. 5 WISHLIST SECTION -->
+    <section id="wishlist" class="py-12 scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Mila's Wishlist 🚀</h2>
+        <p class="text-slate-400 mt-3 font-light leading-relaxed">
+          Mimpi-mimpi kecil dan target seru yang ingin aku capai. Yuk, bantu aku tandai mimpi-mimpi yang sudah terwujud!
+        </p>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <!-- Progress Bar Box -->
+        <div class="glass-card rounded-[2rem] p-6 mb-8 flex flex-col gap-4">
+          <div class="flex items-center justify-between font-jakarta">
+            <span class="text-sm font-semibold tracking-wider text-slate-300">Level Impian Terwujud</span>
+            <span id="progress-percent" class="text-sm font-bold text-brand-accentPink bg-brand-accentPink/10 px-3 py-1 rounded-full">0% Completed</span>
+          </div>
+          <!-- Outer track -->
+          <div class="w-full h-3 bg-white/5 rounded-full overflow-hidden p-0.5 border border-white/5">
+            <div id="progress-bar" class="w-[0%] h-full bg-gradient-to-r from-brand-accentPink via-brand-accentViolet to-brand-accentMint rounded-full transition-all duration-700 ease-out shadow-[0_0_15px_rgba(244,114,182,0.4)]"></div>
+          </div>
+          <div class="text-xs text-slate-500 font-medium flex justify-between">
+            <span>Progress: <span id="completed-count">0</span> dari 5 target</span>
+            <span id="motivation-text" class="text-brand-accentMint italic">Ayo buat impianmu terwujud!</span>
+          </div>
+        </div>
+
+        <!-- Success overlay banner (hidden by default) -->
+        <div id="success-banner" class="hidden glass-card rounded-[2rem] border-brand-accentMint/40 bg-brand-accentMint/5 p-6 mb-8 text-center animate-bounce-slow">
+          <h4 class="text-brand-accentMint font-extrabold text-lg flex items-center justify-center gap-2">
+            <span class="text-xl">🎉</span> Semua Target Tercentang! <span class="text-xl">🎉</span>
+          </h4>
+          <p class="text-xs text-slate-300 mt-1 font-light">Mila sedang bersiap mewujudkan mimpi-mimpi besar berikutnya. Keep dreaming!</p>
+        </div>
+
+        <!-- Wishlist List Containers -->
+        <div class="flex flex-col gap-4" id="wishlist-container">
+          
+          <!-- Item 1 -->
+          <div onclick="toggleWishlistItem(0)" 
+               class="wishlist-item flex items-center justify-between p-5 rounded-[1.8rem] bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer select-none group">
+            <div class="flex items-center gap-4 min-w-0 pr-4">
+              <!-- Custom Checkbox -->
+              <div class="check-box w-7 h-7 rounded-xl border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:border-brand-accentPink">
+                <i class="fa-solid fa-check text-xs text-brand-bg scale-0 transition-transform duration-200"></i>
+              </div>
+              <!-- Text -->
+              <span class="wishlist-text text-white font-medium text-base md:text-lg transition-all duration-300 truncate">
+                Nonton konser idol favorit
+              </span>
+            </div>
+            <div class="shrink-0 text-slate-500 group-hover:text-brand-accentPink transition-colors">
+              <i class="fa-solid fa-ticket-simple text-sm md:text-base"></i>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div onclick="toggleWishlistItem(1)" 
+               class="wishlist-item flex items-center justify-between p-5 rounded-[1.8rem] bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer select-none group">
+            <div class="flex items-center gap-4 min-w-0 pr-4">
+              <!-- Custom Checkbox -->
+              <div class="check-box w-7 h-7 rounded-xl border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:border-brand-accentPink">
+                <i class="fa-solid fa-check text-xs text-brand-bg scale-0 transition-transform duration-200"></i>
+              </div>
+              <!-- Text -->
+              <span class="wishlist-text text-white font-medium text-base md:text-lg transition-all duration-300 truncate">
+                Jalan-jalan ke Jepang 🇯🇵
+              </span>
+            </div>
+            <div class="shrink-0 text-slate-500 group-hover:text-brand-accentPink transition-colors">
+              <i class="fa-solid fa-plane-departure text-sm md:text-base"></i>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div onclick="toggleWishlistItem(2)" 
+               class="wishlist-item flex items-center justify-between p-5 rounded-[1.8rem] bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer select-none group">
+            <div class="flex items-center gap-4 min-w-0 pr-4">
+              <!-- Custom Checkbox -->
+              <div class="check-box w-7 h-7 rounded-xl border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:border-brand-accentPink">
+                <i class="fa-solid fa-check text-xs text-brand-bg scale-0 transition-transform duration-200"></i>
+              </div>
+              <!-- Text -->
+              <span class="wishlist-text text-white font-medium text-base md:text-lg transition-all duration-300 truncate">
+                Beli album fullset
+              </span>
+            </div>
+            <div class="shrink-0 text-slate-500 group-hover:text-brand-accentPink transition-colors">
+              <i class="fa-solid fa-compact-disc text-sm md:text-base"></i>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div onclick="toggleWishlistItem(3)" 
+               class="wishlist-item flex items-center justify-between p-5 rounded-[1.8rem] bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer select-none group">
+            <div class="flex items-center gap-4 min-w-0 pr-4">
+              <!-- Custom Checkbox -->
+              <div class="check-box w-7 h-7 rounded-xl border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:border-brand-accentPink">
+                <i class="fa-solid fa-check text-xs text-brand-bg scale-0 transition-transform duration-200"></i>
+              </div>
+              <!-- Text -->
+              <span class="wishlist-text text-white font-medium text-base md:text-lg transition-all duration-300 truncate">
+                Merintis bisnis keychain imut-imut
+              </span>
+            </div>
+            <div class="shrink-0 text-slate-500 group-hover:text-brand-accentPink transition-colors">
+              <i class="fa-solid fa-bag-shopping text-sm md:text-base"></i>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div onclick="toggleWishlistItem(4)" 
+               class="wishlist-item flex items-center justify-between p-5 rounded-[1.8rem] bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer select-none group">
+            <div class="flex items-center gap-4 min-w-0 pr-4">
+              <!-- Custom Checkbox -->
+              <div class="check-box w-7 h-7 rounded-xl border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:border-brand-accentPink">
+                <i class="fa-solid fa-check text-xs text-brand-bg scale-0 transition-transform duration-200"></i>
+              </div>
+              <!-- Text -->
+              <span class="wishlist-text text-white font-medium text-base md:text-lg transition-all duration-300 truncate">
+                Naik kereta panorama
+              </span>
+            </div>
+            <div class="shrink-0 text-slate-500 group-hover:text-brand-accentPink transition-colors">
+              <i class="fa-solid fa-train text-sm md:text-base"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-12 relative z-10 bg-brand-violet/50 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center">
+      <div class="text-left">
+        <a href="#home" class="font-jakarta font-extrabold text-xl tracking-tight text-white flex items-center gap-1">
+          mila<span class="text-brand-accentPink">.</span>
+        </a>
+        <p class="text-xs text-slate-500 mt-1.5 font-light">Personal portofolio & digital space of Mahdalia Nur Kamila.</p>
+      </div>
+      <div class="text-sm text-slate-400 font-light">
+        Made with <i class="fa-solid fa-heart text-brand-accentPink animate-pulse"></i> by <span class="font-semibold text-white">Mila</span> &copy; 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web Audio Synth & Logic JavaScript -->
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO SYNTHESIZER (Mock Playable Audio)
+       ========================================================================= */
+    let audioCtx = null;
+    let currentOscillators = [];
+    let masterGain = null;
+    let activeSongId = null;
+    let chordInterval = null;
+    let chordIndex = 0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.06, audioCtx.currentTime); // Soft volume
+        masterGain.connect(audioCtx.destination);
+      }
+    }
+
+    // Custom chords to fit each song vibe
+    const chordProgressions = {
+      song1: [ // "Magnetic" by ILLIT - Bright & cute synth chords (Major 7ths)
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [349.23, 440.00, 523.25, 659.25], // Fmaj7
+        [293.66, 349.23, 440.00, 587.33], // Dmin7
+        [392.00, 493.88, 587.33, 783.99]  // G7
+      ],
+      song2: [ // "Redred" by Cortis - Warm & emotional guitar-like chords
+        [220.00, 261.63, 329.63, 392.00], // Amin7
+        [293.66, 349.23, 440.00, 587.33], // Dmin7
+        [329.63, 392.00, 493.88, 587.33], // Emin7
+        [220.00, 261.63, 329.63, 392.00]  // Amin7
+      ],
+      song3: [ // "Never Let Go" by Lngshot - Lofi dreamy chords
+        [196.00, 246.94, 293.66, 392.00], // Gmaj7
+        [220.00, 261.63, 329.63, 440.00], // Amin7
+        [164.81, 196.00, 246.94, 329.63], // Emin7
+        [174.61, 220.00, 261.63, 349.23]  // Fmaj7
+      ]
+    };
+
+    function startSynth(songId) {
+      initAudio();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      stopSynth();
+      activeSongId = songId;
+      chordIndex = 0;
+
+      const progression = chordProgressions[songId];
+      if (!progression) return;
+
+      const playNextChord = () => {
+        const frequencies = progression[chordIndex];
+        const now = audioCtx.currentTime;
+
+        // Clean transition: fade out current oscillators
+        currentOscillators.forEach(osc => {
+          try {
+            osc.gainNode.gain.setValueAtTime(osc.gainNode.gain.value, now);
+            osc.gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+            setTimeout(() => osc.stop(), 400);
+          } catch (e) {}
+        });
+        currentOscillators = [];
+
+        // Build new synth note triggers
+        frequencies.forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+
+          if (songId === 'song1') {
+            osc.type = 'sine'; // Cute clean bells
+            oscGain.gain.setValueAtTime(0, now);
+            oscGain.gain.linearRampToValueAtTime(0.3, now + 0.05);
+            oscGain.gain.exponentialRampToValueAtTime(0.01, now + 1.6);
+          } else if (songId === 'song2') {
+            osc.type = 'triangle'; // Warm guitar-like wave
+            oscGain.gain.setValueAtTime(0, now);
+            oscGain.gain.linearRampToValueAtTime(0.4, now + 0.1);
+            oscGain.gain.exponentialRampToValueAtTime(0.04, now + 1.8);
+          } else {
+            osc.type = 'triangle'; // Smooth synth pad
+            oscGain.gain.setValueAtTime(0, now);
+            oscGain.gain.linearRampToValueAtTime(0.35, now + 0.25);
+            oscGain.gain.exponentialRampToValueAtTime(0.06, now + 2.0);
+          }
+
+          osc.frequency.setValueAtTime(freq, now);
+          osc.connect(oscGain);
+          oscGain.connect(masterGain);
+          osc.start(now);
+
+          currentOscillators.push({
+            osc,
+            gainNode: oscGain,
+            stop() {
+              try { osc.stop(); } catch(err) {}
+            }
+          });
+        });
+
+        chordIndex = (chordIndex + 1) % progression.length;
+      };
+
+      playNextChord();
+      chordInterval = setInterval(playNextChord, 2200); // Changes chords every 2.2 seconds
+    }
+
+    function stopSynth() {
+      if (chordInterval) {
+        clearInterval(chordInterval);
+        chordInterval = null;
+      }
+      const now = audioCtx ? audioCtx.currentTime : 0;
+      currentOscillators.forEach(osc => {
+        try {
+          if (audioCtx) {
+            osc.gainNode.gain.setValueAtTime(osc.gainNode.gain.value, now);
+            osc.gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+            setTimeout(() => osc.stop(), 300);
+          } else {
+            osc.stop();
+          }
+        } catch(e) {
+          osc.stop();
+        }
+      });
+      currentOscillators = [];
+      activeSongId = null;
+    }
+
+    // Toggle song play state inside UI
+    function toggleSong(songId) {
+      const allCards = document.querySelectorAll('#music .glass-card');
+      const targetCard = document.getElementById(`song-card-${songId}`);
+      const isAlreadyPlaying = targetCard.classList.contains('playing');
+
+      // Reset all cards' styling and icons first
+      allCards.forEach(card => {
+        card.classList.remove('playing');
+        const cardBtn = card.querySelector('.play-btn');
+        const cardIcon = card.querySelector('.play-icon');
+        const visualizer = card.querySelector('.visualizer-container');
+
+        cardIcon.className = 'fa-solid fa-play text-sm play-icon';
+        cardBtn.classList.remove('bg-brand-accentMint', 'text-brand-bg', 'bg-brand-accentPink', 'bg-rose-500');
+        if (card.id.includes('song1')) {
+          cardBtn.className = 'play-btn w-12 h-12 rounded-full bg-brand-accentPink/10 border border-brand-accentPink/30 text-brand-accentPink flex items-center justify-center hover:bg-brand-accentPink hover:text-brand-bg transition-all duration-300 shrink-0 shadow-lg';
+        } else if (card.id.includes('song2')) {
+          cardBtn.className = 'play-btn w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center hover:bg-rose-500 hover:text-brand-bg transition-all duration-300 shrink-0 shadow-lg';
+        } else {
+          cardBtn.className = 'play-btn w-12 h-12 rounded-full bg-brand-accentMint/10 border border-brand-accentMint/30 text-brand-accentMint flex items-center justify-center hover:bg-brand-accentMint hover:text-brand-bg transition-all duration-300 shrink-0 shadow-lg';
+        }
+        visualizer.style.opacity = '0';
+      });
+
+      if (isAlreadyPlaying) {
+        stopSynth();
+      } else {
+        // Play song synth and trigger animation
+        startSynth(songId);
+        targetCard.classList.add('playing');
+        
+        const btn = targetCard.querySelector('.play-btn');
+        const icon = targetCard.querySelector('.play-icon');
+        const visualizer = targetCard.querySelector('.visualizer-container');
+        
+        icon.className = 'fa-solid fa-pause text-sm play-icon';
+        visualizer.style.opacity = '1';
+
+        // Custom theme color mappings on active play
+        if (songId === 'song1') {
+          btn.className = 'play-btn w-12 h-12 rounded-full bg-brand-accentPink text-brand-bg border border-brand-accentPink flex items-center justify-center transition-all duration-300 shrink-0 shadow-lg shadow-brand-accentPink/30';
+        } else if (songId === 'song2') {
+          btn.className = 'play-btn w-12 h-12 rounded-full bg-rose-500 text-white border border-rose-500 flex items-center justify-center transition-all duration-300 shrink-0 shadow-lg shadow-rose-500/30';
+        } else {
+          btn.className = 'play-btn w-12 h-12 rounded-full bg-brand-accentMint text-brand-bg border border-brand-accentMint flex items-center justify-center transition-all duration-300 shrink-0 shadow-lg shadow-brand-accentMint/30';
+        }
+      }
+    }
+
+
+    /* =========================================================================
+       2. PERSISTENT CHECKLIST INTERAKTIF (Wishlist Section)
+       ========================================================================= */
+    // Storage keys and default list values
+    const STORAGE_KEY = 'mila_wishlist_state';
+    let wishlistState = [false, false, false, false, false];
+
+    // Load state from local storage on initiation
+    function loadWishlist() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          wishlistState = JSON.parse(saved);
+        } catch (e) {
+          wishlistState = [false, false, false, false, false];
+        }
+      }
+      renderWishlist();
+    }
+
+    // Toggle items state
+    function toggleWishlistItem(index) {
+      wishlistState[index] = !wishlistState[index];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishlistState));
+      renderWishlist();
+    }
+
+    // Render list changes in DOM
+    function renderWishlist() {
+      const items = document.querySelectorAll('.wishlist-item');
+      let completedCount = 0;
+
+      items.forEach((item, idx) => {
+        const isChecked = wishlistState[idx];
+        const checkBox = item.querySelector('.check-box');
+        const checkIcon = item.querySelector('.fa-check');
+        const text = item.querySelector('.wishlist-text');
+
+        if (isChecked) {
+          completedCount++;
+          // Active state styling
+          item.classList.remove('bg-white/5', 'border-white/10');
+          item.classList.add('bg-white/2', 'border-brand-accentPink/20', 'opacity-50');
+          
+          checkBox.classList.remove('border-slate-500');
+          checkBox.classList.add('bg-brand-accentPink', 'border-brand-accentPink');
+          checkIcon.classList.remove('scale-0');
+          checkIcon.classList.add('scale-100');
+          
+          text.classList.add('line-through', 'text-slate-400');
+        } else {
+          // Inactive state styling
+          item.classList.remove('bg-white/2', 'border-brand-accentPink/20', 'opacity-50');
+          item.classList.add('bg-white/5', 'border-white/10');
+          
+          checkBox.classList.remove('bg-brand-accentPink', 'border-brand-accentPink');
+          checkBox.classList.add('border-slate-500');
+          checkIcon.classList.remove('scale-100');
+          checkIcon.classList.add('scale-0');
+          
+          text.classList.remove('line-through', 'text-slate-400');
+        }
+      });
+
+      // Calculate progress percentage
+      const totalCount = wishlistState.length;
+      const progressPercent = Math.round((completedCount / totalCount) * 100);
+
+      // Update progress visuals
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+      document.getElementById('progress-percent').innerText = `${progressPercent}% Completed`;
+      document.getElementById('completed-count').innerText = completedCount;
+
+      // Update motivational text based on count
+      const motivation = document.getElementById('motivation-text');
+      const successBanner = document.getElementById('success-banner');
+
+      if (completedCount === 0) {
+        motivation.innerText = "Ayo mulai wujudkan impianmu! ✨";
+        motivation.className = "text-slate-500 italic";
+        successBanner.classList.add('hidden');
+      } else if (completedCount < totalCount) {
+        motivation.innerText = "Satu langkah lebih dekat! Semangat! 💪";
+        motivation.className = "text-brand-accentPink font-medium italic";
+        successBanner.classList.add('hidden');
+      } else {
+        motivation.innerText = "Luar biasa! Semua target tercapai! 🌟";
+        motivation.className = "text-brand-accentMint font-extrabold italic";
+        successBanner.classList.remove('hidden');
+      }
+    }
+
+    // Scroll Navbar Effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('py-3');
+        nav.classList.remove('py-4');
+      } else {
+        nav.classList.add('py-4');
+        nav.classList.remove('py-3');
+      }
+    });
+
+    // Start Up setup
+    window.addEventListener('DOMContentLoaded', () => {
+      loadWishlist();
+    });
+  </script>
+</body>
+</html>
